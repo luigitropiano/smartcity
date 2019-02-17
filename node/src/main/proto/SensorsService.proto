@@ -1,0 +1,32 @@
+syntax = "proto3";
+package it.unimi.sdp;
+
+import "Commons.proto";
+
+message SensorPing {}
+
+message Ack {
+    int64 stamp = 1;
+}
+
+message MeasurementMessage {
+    string id = 1;
+    double value = 2;
+    int64 timestamp = 3;
+    string type = 4;
+    //enum SensorType {
+    //    UNKNOWN = 0;
+    //    PM10 = 1;
+    //}
+    //SensorType type = 4;
+}
+
+message LastMeasurement {
+    int64 timestamp = 1;
+}
+
+service SensorsService {
+    rpc Check(SensorPing) returns (Ack) {}
+    rpc NearestNode(SensorInfo) returns (NodeInfo) {}
+    rpc MeasurementsStream(stream MeasurementMessage) returns (stream LastMeasurement) {}
+}

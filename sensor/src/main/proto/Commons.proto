@@ -1,0 +1,26 @@
+syntax = "proto3";
+package it.unimi.sdp;
+
+message NodeInfo {
+    string uuid = 1;
+    string address = 2;
+    int32 federationPort = 3;
+    int32 analyticsPort = 4;
+    Position position = 5;
+
+    message Position {
+        int32 x = 1;
+        int32 y = 2;
+    }
+}
+
+message SensorInfo {
+    string type = 1;
+    Position position = 2;
+
+    message Position {
+        int32 x = 1;
+        int32 y = 2;
+    }
+}
+

@@ -1,0 +1,59 @@
+syntax = "proto3";
+package it.unimi.sdp;
+
+import "Commons.proto";
+
+message HelloResponse {
+    bool isCoordinator = 1;
+    string parent = 2;
+}
+
+message ElectionMessage {
+    string uuid = 1;
+    string parent = 2;
+}
+
+message ElectionResponse {
+    bool takeCare = 1;
+}
+
+message VictoryResponse {
+    bool conflict = 1;
+    string parent = 2;
+}
+
+message CompanionsList {
+    repeated string id = 1;
+}
+
+message Ping {}
+
+message MeanMessage {
+    string id = 1;
+    double value = 2;
+    int64 timestamp = 3;
+    string type = 4;
+}
+
+message GlobalMeans {
+    repeated MeanMessage globalMeans = 1;
+}
+
+message LastMean {
+    int64 timestamp = 1;
+}
+
+service FederationService {
+    rpc IsPeerAlive(Ping) returns (Ping) {}
+    rpc NearestNode(SensorInfo) returns (NodeInfo) {}
+    rpc HelloRequest(NodeInfo) returns (HelloResponse) {}
+    rpc GlobalElection(ElectionMessage) returns (ElectionResponse) {}
+    rpc LocalElection(ElectionMessage) returns (ElectionResponse) {}
+    rpc GlobalVictory(ElectionMessage) returns (VictoryResponse) {}
+    rpc LocalVictory(ElectionMessage) returns (VictoryResponse) {}
+    rpc GetCompanions(ElectionMessage) returns (CompanionsList) {}
+    rpc NewLocalParent(NodeInfo) returns (VictoryResponse) {}
+
+    rpc MeansStream(stream MeanMessage) returns (stream GlobalMeans) {}
+    rpc RawMeansStream(stream MeanMessage) returns (stream MeanMessage) {}
+}
